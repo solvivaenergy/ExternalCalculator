@@ -38,11 +38,13 @@ website within about 30 seconds, for any bill a visitor types.
 What the page asks for:
 
 1. the engine's sizing at each savings target, 10% to 100% (the slider);
-2. three packages on the panels of the 50% sizing: Solar only, Solar + battery
-   (the engine's recommendation) and Bigger battery (one more battery unit),
-   each priced for pay in full with the `CASH` promo code and for rent-to-own
-   with the `RTO` code at the chosen term and down payment;
-3. the selected package as the visitor adjusts it.
+2. three packages on the panels of the slider's sizing (50% to begin with):
+   Solar only, Solar + battery (the engine's system for that target) and Bigger
+   battery (one more battery unit), each priced for pay in full with the `CASH`
+   promo code and for rent-to-own with the `RTO` code at the chosen term and
+   down payment. Moving the slider moves all three;
+3. the selected package as the visitor adjusts it in the panels / battery
+   panel.
 
 Payback, 25-year savings, IRR and LCOE are the engine's, with its own tariff
 inflation (5% a year today). Rules that live in the page, not the engine: no

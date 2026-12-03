@@ -1050,10 +1050,10 @@ $("stepBack").onclick=()=>history.state&&history.state.step===2?history.back():s
    price, margin, promo, battery package or device made there shows here on the next estimate. Nothing is priced
    in this page. The page only decides WHICH systems to ask for:
      1. the engine's own sizing for each savings target, 10% to 100% (the coverage slider);
-     2. three packages on the panels of the 50% sizing: Solar only, Solar + battery (the engine's recommendation)
-        and Bigger battery (one more battery unit). Each is priced twice: pay in full with the CASH code, and
-        rent-to-own with the RTO code at the chosen term and down payment;
-     3. the selected package as adjusted by the slider or by the panels / battery panel.
+     2. three packages on the panels of the slider's sizing (50% to begin with): Solar only, Solar + battery (the
+        engine's system for that target) and Bigger battery (one more battery unit). Each is priced twice: pay in
+        full with the CASH code, and rent-to-own with the RTO code at the chosen term and down payment;
+     3. the selected package as adjusted in the panels / battery panel.
    Two rules are the page's own: no system under MIN_KWP of panels, and the number of battery units offered. */
 const ENGINE_API="/calculator/api/estimate";
 const PKG={n:"Solar only",b:"Solar + battery",x:"Bigger battery"};
@@ -1082,8 +1082,8 @@ function sized(v){
   const e=eng.size[v], minP=Math.ceil(MIN_KWP*1000/e.system.panelWatts-1e-9), bp=e.system.batteryPackage, b=e.system.batteryKwh||0;
   return {p:Math.max(e.system.panelCount,minP), b, pk:b&&bp?bp.id:"", minP};
 }
-function std(){ // the three standard packages share the panels of the 50% sizing
-  const z=sized(50); let {b,pk}=z;
+function std(){ // the three standard packages share the panels of the slider's sizing
+  const z=sized(st.tgt); let {b,pk}=z;
   if(!b){const f=eng.catalog.batteryPackages[0]; pk=f.id; b=f.unitKwh;}   // the engine wanted no battery: Solar + battery takes one unit
   const u=unitOf(pk)||b;
   return {p:z.p,b,pk,u,x:Math.min(b+u,Math.max(b,maxUnits(u)*u)),minP:z.minP};
@@ -1116,19 +1116,12 @@ function figuresOf(y){
 }
 const yrTxt=v=>{const t=v.toFixed(1).replace(/\.0$/,"");return `${t} ${t==="1"?"year":"years"}`;};
 
-/* coverage slider: 10–100% in tens. The engine's sizing for the target decides the package. */
-function setTarget(v){
-  const s=std(), z=sized(v); st.tgt=v; st.auto="";
-  if(!z.b){st.pkg="n"; st.adj=z.p===s.p?null:{p:z.p,b:0,pk:""};}
-  else if(s.x!==s.b&&same(z,{p:s.p,b:s.x,pk:s.pk})){st.pkg="x"; st.adj=null;}
-  else {st.pkg="b"; st.adj=same(z,s)?null:{p:z.p,b:z.b,pk:z.pk};}
-}
-function sliderOffStd(){const s=std(), z=sized(st.tgt); return !(z.p===s.p&&(!z.b||same(z,s)||same(z,{p:s.p,b:s.x,pk:s.pk})));} // the slider sits on a system that is not one of the three standard packages
-function pick(k,auto){ // choose a standard package
-  if(sliderOffStd()) st.tgt=50;   // back to the recommendation
-  st.pkg=k; st.adj=null; st.auto=auto||"";
-}
-function undoAdjust(){ if(sliderOffStd()) st.tgt=50; st.adj=null; st.auto=""; }
+/* coverage slider: 10–100% in tens. All three packages take the panels of the engine's sizing for the target, and
+   the one that is the engine's own system for it is selected: Solar + battery, or Solar only when it sized no
+   battery. */
+function setTarget(v){ st.tgt=v; st.pkg=sized(v).b?"b":"n"; st.adj=null; st.auto=""; }
+function pick(k,auto){ st.pkg=k; st.adj=null; st.auto=auto||""; }   // choose a standard package, at the slider's panels
+function undoAdjust(){ st.adj=null; st.auto=""; }
 /* Fine-tune: the goal picks the package; for "Best value", the usage answer does: mostly daytime use is Solar only,
    mostly evening use steps the battery up. */
 function applyChoice(){
@@ -1360,7 +1353,8 @@ function renderFT(){
 }
 $("ftBody").addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
-  if(t.dataset.goal){st.goal=t.dataset.goal;rechoose();renderE();focusIn("goalCards");return;}
+  if(t.dataset.goal){ if(st.goal==="bill"&&t.dataset.goal!=="bill")st.tgt=50;   // leaving "Lowest bill" goes back to the recommended coverage
+    st.goal=t.dataset.goal;rechoose();renderE();focusIn("goalCards");return;}
   if(t.dataset.usage){st.usage=t.dataset.usage;st.usageBy=picked.length?"user":"";rechoose();renderE();focusIn("usageCards");return;}
   if(t.id==="appSum"||t.closest("#appSum")){appsOpen=!appsOpen;renderFT();return;}
   if(t.dataset.app!==undefined){const i=+t.dataset.app, k=picked.findIndex(p=>p.i===i);
@@ -1387,7 +1381,7 @@ function drawPop(){
     b.innerHTML=`<h3>Down payment</h3><p>Want a lower monthly payment? Add a down payment.</p><div class="pills" role="group" aria-label="Down payment">${DPS.map(d=>`<button type="button" class="pill${d===st.dp?" on":""}" data-dp="${d}" aria-pressed="${d===st.dp}">${d?Math.round(d*100)+"%":"None"}</button>`).join("")}</div>
       <h3 class="gap">Term</h3><p>Want to finish paying sooner? Choose a shorter term.</p><div class="pills" role="group" aria-label="Term">${TERMS_LIST.map(n=>`<button type="button" class="pill${n===st.term?" on":""}" data-term="${n}" aria-pressed="${n===st.term}">${n} months</button>`).join("")}</div>`;
   } else if(ready()){ $("pop").className="pop size";
-    const s=std(), y=system(st.pkg), minP=s.minP, maxP=Math.max(s.p*2,y.p), watts=eng.size[50].system.panelWatts;
+    const s=std(), y=system(st.pkg), minP=s.minP, maxP=Math.max(sized(50).p*2,s.p,y.p), watts=eng.size[50].system.panelWatts;
     const u=y.b?unitOf(y.pk)||y.b:0, n=u?Math.round(y.b/u):0;
     b.innerHTML=`<h3>Solar panels</h3>
       <div class="stepper"><button type="button" class="round" data-p="${y.p-1}" aria-label="Fewer panels"${y.p<=minP?" disabled":""}>−</button><div aria-live="polite"><b>${y.p} panels</b><small>${(y.p*watts/1000).toFixed(2)} kWp</small></div><button type="button" class="round" data-p="${y.p+1}" aria-label="More panels"${y.p>=maxP?" disabled":""}>+</button></div>
