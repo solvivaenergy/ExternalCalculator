@@ -1199,7 +1199,7 @@ function renderE(){
 
   const s=std(), cols=["n","b","x"].map(k=>{const y=system(k);return {k,...y,...figuresOf(y)};});
   const c=cols.find(x=>x.k===st.pkg), withB=c.b>0, base=c.adjusted?figuresOf(c.base):null;
-  EST_OUT={pkg:c.k,pe:c.p,kwp:c.kwp,be:c.b,withB,solar:c.e.s,batt:c.e.bt,cov:c.e.tp,save:c.e.sav,rto:c.pr.rto,cash:c.pr.cash,total:c.pr.total,dp:c.pr.dp,after:c.e.after,adjusted:c.adjusted};
+  EST_OUT={pkg:c.k,pe:c.p,kwp:c.kwp,be:c.b,withB,solar:c.e.s,batt:c.e.bt,cov:c.e.tp,save:c.e.sav,rto:c.pr.rto,cash:c.pr.cash,total:c.pr.total,dp:c.pr.dp,after:c.e.after,adjusted:c.adjusted,pk:c.pk,fig:c.fig};
 
   /* savings gauge */
   $("gBig").innerHTML=peso(c.e.sav); $("gBig").dataset.len=num(c.e.sav).length; /* longer amounts are set smaller so they stay inside the half-disc */ $("gOf").innerHTML=`${c.e.tp}% of your ${peso(B)} bill today`;
@@ -1510,6 +1510,12 @@ function leadPayload(){
     kwpLabel:+(E.kwp||0).toFixed(2), batteryKwh:E.withB?E.be:0, coveragePct:E.cov||0, purchaseMode:"rto",
     priceRTO:Math.round(E.total||0), priceDP:Math.round(E.cash||0), monthlyPaymentRTO:Math.round(E.rto||0), monthlySavings:E.save||0,
     dayTimePct:dayPct(), appliances:applianceList(), packageType:PKG[E.pkg]||""};   // "Solar only" | "Solar + battery" | "Bigger battery"
+  /* the rest of what the estimate email prints, so it shows the figures this screen showed */
+  const F=E.fig||{}, unit=E.withB?unitOf(E.pk):0, infl=F.infl||0;
+  Object.assign(p,{panelCount:E.pe||0, batteryUnitKwh:unit, batteryUnits:unit?Math.round(E.be/unit):0, billAfter:Math.round(E.after||0),
+    termMonths:st.term, downPayment:Math.round(E.dp||0), paybackYears:+(F.pb||0).toFixed(1), savingsTotal:Math.round(F.tot||0),
+    irrPct:Math.round((F.irr||0)*100), lcoe:+(F.lcoe||0).toFixed(2), inflationPct:+((infl<=1?infl*100:infl)).toFixed(1),
+    own:st.own, usage:st.usage, goal:st.goal});
   if(dq){ if(dq==="area")p.continuedFromArea=true; p.continuedWithDQReason=dq; }
   return p;
 }

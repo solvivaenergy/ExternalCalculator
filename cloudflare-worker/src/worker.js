@@ -298,6 +298,24 @@ async function handleSendEstimate(request, env, ctx) {
     target,
   };
 
+  // Figures go to Odoo as numbers and nothing else: Odoo prints them in the
+  // lead's notes and in the estimate email, so a figure is never free text.
+  const num = (v) => {
+    const n = Number(v);
+    return v === "" || v == null || !Number.isFinite(n) ? "" : String(n);
+  };
+  const text = (v, max) => String(v ?? "").trim().slice(0, max);
+  const appliances = (Array.isArray(body.appliances) ? body.appliances : [])
+    .slice(0, 12)
+    .map((a) => ({
+      name: text(a?.name, 60),
+      device: text(a?.device, 60),
+      quantity: Number(num(a?.quantity)) || 1,
+      onTime: text(a?.onTime, 10),
+      offTime: text(a?.offTime, 10),
+      daysPerWeek: Number(num(a?.daysPerWeek)) || 7,
+    }));
+
   const payload = JSON.stringify({
     first_name: body.firstName ?? "",
     last_name: body.lastName ?? "",
@@ -305,6 +323,8 @@ async function handleSendEstimate(request, env, ctx) {
     email: body.email ?? "",
     monthly_bill: String(body.monthlyBill ?? ""),
     city: odooCity(body),
+    // The place as the visitor chose it ("Bacoor, Cavite"), for the estimate email
+    location_label: text(body.city, 80),
     type_of_home: body.propertyType ?? "",
     solar_timeline: body.installTimeline ?? "",
     own_home: body.homeOwnership ?? "",
@@ -326,17 +346,33 @@ async function handleSendEstimate(request, env, ctx) {
       : body.continuedFromArea
         ? "External Calculator - DQ Area"
         : "External Calculator",
-    kwp_system: String(body.kwpLabel ?? ""),
-    battery_kwh: String(body.batteryKwh ?? 0),
-    coverage_pct: String(body.coveragePct ?? ""),
-    purchase_mode: body.purchaseMode ?? "",
-    price_rto: String(body.priceRTO ?? ""),
-    price_dp: String(body.priceDP ?? ""),
-    monthly_payment_rto: String(body.monthlyPaymentRTO ?? 0),
-    monthly_savings: String(body.monthlySavings ?? 0),
-    day_time_pct: String(body.dayTimePct ?? 0),
-    appliances: body.appliances ?? [],
+    kwp_system: num(body.kwpLabel),
+    battery_kwh: num(body.batteryKwh) || "0",
+    coverage_pct: num(body.coveragePct),
+    purchase_mode: text(body.purchaseMode, 20),
+    price_rto: num(body.priceRTO),
+    price_dp: num(body.priceDP),
+    monthly_payment_rto: num(body.monthlyPaymentRTO) || "0",
+    monthly_savings: num(body.monthlySavings) || "0",
+    day_time_pct: num(body.dayTimePct) || "0",
+    appliances,
     package_type: body.packageType ?? "",
+    // What the estimate email prints besides the above (Odoo action 1199 fills
+    // marketing's qualified / unqualified design with these)
+    panel_count: num(body.panelCount),
+    battery_units: num(body.batteryUnits),
+    battery_unit_kwh: num(body.batteryUnitKwh),
+    bill_after: num(body.billAfter),
+    rto_term_months: num(body.termMonths),
+    rto_down_payment: num(body.downPayment),
+    payback_years: num(body.paybackYears),
+    savings_total: num(body.savingsTotal),
+    irr_pct: num(body.irrPct),
+    lcoe: num(body.lcoe),
+    rate_inflation_pct: num(body.inflationPct),
+    own: text(body.own, 10),            // house | rent | condo
+    usage_pattern: text(body.usage, 10), // day | evening | even
+    goal: text(body.goal, 10),           // value | bill | payback | backup
     dq_reason: body.continuedWithDQReason ?? "",
     // Alternative packages — only populated when user selects Energy Independence
     alt1_kwp: String(body.alt1Kwp ?? ""),
