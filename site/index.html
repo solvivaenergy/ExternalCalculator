@@ -605,6 +605,18 @@ body.noscroll{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
+<!-- Microsoft Clarity, in the calculator's own project (not the website's).
+     Only on the live site, never on a local copy or the github.io origin behind the Worker; off while the id below is empty. -->
+<script>
+(function(id){
+  if(!id||!/(^|\.)solvivaenergy\.com$/.test(location.hostname)) return;
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window,document,"clarity","script",id);
+})("zo5j4fexlw");   // the project id: Clarity → Settings → Overview
+</script>
 </head>
 <body data-screen="q" data-qstep="1">
 <div class="page">
@@ -807,10 +819,10 @@ body.noscroll{overflow:hidden}
               </div>
               <p class="errmsg hidden" id="whenE" role="alert"></p>
             </fieldset>
-            <div class="f full"><label for="fn">Full name</label><input class="tin" id="fn" type="text" autocomplete="name" aria-describedby="fnE"><p class="errmsg hidden" id="fnE" role="alert"></p></div>
+            <div class="f full"><label for="fn">Full name</label><input class="tin" id="fn" type="text" data-clarity-mask="true" autocomplete="name" aria-describedby="fnE"><p class="errmsg hidden" id="fnE" role="alert"></p></div>
             <div class="f2">
-              <div class="f"><label for="mb">Contact number</label><input class="tin" id="mb" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXXX" aria-describedby="mbE"><p class="errmsg hidden" id="mbE" role="alert"></p></div>
-              <div class="f"><label for="em">Email</label><input class="tin" id="em" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="emE"><p class="errmsg hidden" id="emE" role="alert"></p></div>
+              <div class="f"><label for="mb">Contact number</label><input class="tin" id="mb" type="tel" data-clarity-mask="true" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXXX" aria-describedby="mbE"><p class="errmsg hidden" id="mbE" role="alert"></p></div>
+              <div class="f"><label for="em">Email</label><input class="tin" id="em" type="email" data-clarity-mask="true" autocomplete="email" placeholder="name@example.com" aria-describedby="emE"><p class="errmsg hidden" id="emE" role="alert"></p></div>
             </div>
             <label class="consent"><input type="checkbox" id="ok" aria-describedby="okE"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4.125 11.6875L8.9375 16.5L17.875 5.5" stroke="#FCFCFC" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>I consent to Solviva Energy collecting and processing my data in line with its <a href="https://www.solvivaenergy.com/policies/privacy" target="_blank" rel="noopener">Privacy Policy</a>, for contacting me about solar services and sending updates via Viber, SMS, email, or calls. I understand I may withdraw consent or update my data anytime.</span></label>
             <p class="errmsg hidden" id="okE" role="alert"></p>
@@ -827,8 +839,8 @@ body.noscroll{overflow:hidden}
       <div class="cwrap narrow">
         <a href="#" class="back" id="backE2"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 3.75L6.25 10L12.5 16.25" stroke="#1F522B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to my estimate</a>
         <div class="card done">
-          <h1 id="doneH" tabindex="-1"></h1>
-          <p class="lead" id="doneMsg"></p>
+          <h1 id="doneH" tabindex="-1" data-clarity-mask="true"></h1>
+          <p class="lead" id="doneMsg" data-clarity-mask="true"></p>
         </div>
       </div>
     </section>
@@ -1015,6 +1027,7 @@ let cur="q", qstep=1;
 function show(s,opt={}){
   cur=s; if(opt.step)qstep=opt.step; else if(s==="q"&&!mobile())qstep=1;
   document.body.dataset.screen=s; document.body.dataset.qstep=qstep;
+  if(window.clarity) clarity("event","calc_"+{q:"questions",e:"estimate",c:"contact",s:"sent"}[s]);   // the page has one URL, so Clarity is told which screen was reached
   ["Q","E","C","S"].forEach(k=>$("scr"+k).classList.toggle("on",k.toLowerCase()===s));
   const sb=$("stepbar"); sb.setAttribute("aria-label",`Step ${qstep} of 2`); sb.setAttribute("aria-valuenow",qstep);
   $("mNext").textContent=qstep===2?"See my estimate":"Next";
