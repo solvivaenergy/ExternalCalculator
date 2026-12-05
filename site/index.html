@@ -97,13 +97,18 @@ footer .links{display:flex;gap:35px}
 .chip{min-height:52px;padding:1px 6px;background:var(--white);border:1px solid var(--n300);border-radius:10px;font-weight:600;font-size:18px;line-height:28px;color:var(--n900);text-align:center}
 .chip:hover,.opt:hover,.ccard:hover,.appbtn:hover,.pill:hover{border-color:var(--sel-bd)}
 .chip.on,.opt.on,.ccard.on,.appbtn.on,.pill.on,.btcard.on{background:var(--sel-bg);border-color:var(--sel-bd)}
-.rate{margin-top:16px;padding-top:12px;border-top:1px dashed var(--hair);display:flex;flex-direction:column;gap:8px}
-.rate .line{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;color:var(--n600)}
-.rate .line b{font-size:17px;line-height:26.35px;color:var(--n900)}
-.ratecard{background:var(--n100);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.ratecard label{font-weight:700;font-size:15px;line-height:26.35px;color:var(--n900);--opsz:14}
-.ratecard .tin{width:200px}
-.ratecard .link{font-size:14px;line-height:20px}
+.rate{margin-top:16px;padding-top:12px;border-top:1px dashed var(--hair)}
+.ratein{display:flex;flex-direction:column;gap:8px;width:280px;max-width:100%}
+.ratehd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ratehd label{font-weight:600;font-size:16px;line-height:24px;color:var(--n900);white-space:nowrap;--opsz:14}
+.rateback{display:inline-flex;align-items:center;gap:5px;margin:-10px 0;padding:10px 1px 10px 3px;font-weight:500;font-size:14px;line-height:20px;color:var(--blue);text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none;white-space:nowrap;--opsz:14}
+.rateback svg{flex:none;margin:-1px}
+.ratefield{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px;background:var(--white);border:1px solid var(--n300);border-radius:10px;font-size:18px;line-height:28px;color:var(--n500)}
+.ratefield input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;padding:0;font-size:18px;line-height:28px;color:var(--n900)}
+.ratefield .unit{flex:none;font-size:14px;line-height:20px;white-space:nowrap}
+.ratefield.own{border-color:#50890a}
+.ratefield:focus-within{border-color:var(--blue)}
+.ratefield.bad{border-color:var(--err)}
 .flabel{display:block;font-weight:700;font-size:16px;line-height:24px;color:var(--ink);--opsz:14}
 .tin{display:block;width:100%;height:52px;padding:0 16px;background:var(--white);border:1px solid var(--n300);border-radius:10px;font-size:18px;line-height:28px;color:var(--n900)}
 .tin::placeholder{color:var(--n500);opacity:1}
@@ -355,7 +360,7 @@ body[data-est="busy"] #scrE :is(.ptable,.pcards,.slider){pointer-events:none}
 .back:hover{text-decoration:underline}
 .cgrid{display:flex;gap:24px;align-items:flex-start}
 .cform{flex:none;width:640px;padding:28px 30px}
-.cform h1,.done h1{font-size:30px;line-height:38px;font-weight:700;color:var(--ink)}
+.cform h1,.done h1{font-size:30px;line-height:38px;font-weight:700;color:var(--blue)}
 .done h1:focus{outline:none}
 .lead{padding-top:6px;font-size:18px;line-height:28px;color:var(--n600)}
 .cform .lead{max-width:530px}
@@ -381,14 +386,14 @@ body[data-est="busy"] #scrE :is(.ptable,.pcards,.slider){pointer-events:none}
 .btn.wide{display:flex;width:100%}
 .sumslot:empty{display:none}
 #sumSlotD{flex:none;width:360px}
-.sum{padding:20px;background:#eaf1e9;border-radius:14px}
-.sum h2{font-size:16px;line-height:24px;font-weight:700;color:var(--green)}
+.sum{padding:20px;background:var(--white);border:1px solid var(--n300);border-radius:14px}
+.sum h2{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--lime);font-size:14px;line-height:20px;font-weight:700;color:var(--green);--opsz:14}
 .sum dl{margin:0}
-.sum dl>div{padding-top:12px;margin-top:14px;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:2px}
+.sum dl>div{padding-top:12px;margin-top:14px;border-top:1px solid var(--n300);display:flex;flex-direction:column;gap:2px}
 .sum dl>div:first-child{border-top:0;padding-top:0}
 .sum dt{font-size:14px;line-height:20px;color:var(--n600)}
 .sum dd{margin:0}
-.sum dd b{display:block;font-size:18px;line-height:28px;font-weight:700;color:var(--n900)}
+.sum dd b{display:block;font-size:18px;line-height:28px;font-weight:700;color:var(--green)}
 .sum dd small{display:block;font-size:14px;line-height:20px;color:var(--n500)}
 .done{padding:28px 30px}
 .fignote{margin-top:10px;font-size:14px;line-height:20px;color:var(--n600)}
@@ -469,6 +474,7 @@ body.noscroll{overflow:hidden}
   .billfield{gap:8px}
   .billfield input::placeholder{font-size:18px}
   .billfield.bad,.tin.bad{border-color:var(--err)}
+  .ratein{width:100%}
   .cityerr{padding-top:12px;font-size:16px;line-height:24px}
   .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;gap:8px;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.06)}
   body[data-screen="q"] .mbar,body[data-screen="e"] .mbar{display:flex}
@@ -578,13 +584,13 @@ body.noscroll{overflow:hidden}
   .consent input{top:0}
   #sumSlotM{padding-top:14px}
   #sumSlotD{display:none}
-  .sum{padding:12px 14px;border-radius:10px}
-  .sum h2{padding-bottom:4px}
+  .sum{padding:12px 14px;background:#eaf1e9;border:0;border-radius:10px}
+  .sum h2{display:block;padding:0 0 4px;border-radius:0;background:none;font-size:16px;line-height:24px}
   .sum dl>div{flex-direction:row;justify-content:space-between;gap:16px;margin-top:0;padding:10px 0;border-top:1px solid var(--n300)}
   .sum dl>div:first-child{padding-top:10px}
   .sum dt{flex:none;font-size:16px;line-height:24px}
   .sum dd{text-align:right}
-  .sum dd b{font-size:16px;line-height:24px}
+  .sum dd b{font-size:16px;line-height:24px;color:var(--n900)}
 
   /* edit answers: a full-screen sheet with a fixed title bar and a fixed button */
   .epanel{left:0;top:0;transform:none;width:100%;max-width:none;height:100%;max-height:none;padding:0;border:0;border-radius:0;filter:none;display:flex;flex-direction:column;overflow:hidden}
@@ -643,16 +649,18 @@ body.noscroll{overflow:hidden}
               <div class="qcol q1">
                 <div class="qhead"><i aria-hidden="true">1</i><h2 id="billL">What’s your usual monthly electricity bill?</h2></div>
                 <p class="qhelp">Your best guess is fine. A recent bill helps if you have it.</p>
-                <div class="billfield" id="billBox"><span class="peso" aria-hidden="true">₱</span><input id="bill" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter amount" aria-labelledby="billL" aria-describedby="billE"></div>
+                <div class="billfield" id="billBox"><span class="peso" aria-hidden="true">₱</span><input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" aria-labelledby="billL" aria-describedby="billE"></div>
                 <p class="errmsg hidden" id="billE" role="alert"></p>
                 <p class="qsub">Or tap an amount</p>
                 <div class="chips" id="chips" role="group" aria-label="Quick bill amounts"></div>
                 <div class="rate">
-                  <div class="line"><span>Using <b><span class="peso">₱</span><span id="rateV">16</span> per kWh</b><span id="rateT">, a typical rate.</span></span><button type="button" class="link" id="rateTog" aria-expanded="false" aria-controls="rateCard">Change</button></div>
-                  <div class="ratecard hidden" id="rateCard">
-                    <label for="rate">Rate on your bill (Peso per kWh)</label>
-                    <input class="tin" id="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 16.20">
-                    <button type="button" class="link" id="rateReset">Go back to&nbsp;<span class="peso">₱</span>16, the typical rate</button>
+                  <div class="ratein">
+                    <div class="ratehd">
+                      <label for="rate">Rate on your bill</label>
+                      <button type="button" class="rateback hidden" id="rateReset"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M1 7.5C1 11.0894 3.91056 14 7.5 14C11.0894 14 14 11.0894 14 7.5C14 3.91056 11.0894 1 7.5 1C5.69444 1 3.96111 1.68611 2.63222 2.97889L1 4.61111M4.61111 4.61111H1V1" stroke="#006AC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to <span class="peso">₱</span>16</span></button>
+                    </div>
+                    <div class="ratefield" id="rateBox"><span class="peso" aria-hidden="true">₱</span><input id="rate" type="text" inputmode="decimal" autocomplete="off" value="16" aria-describedby="rateU rateE"><span class="unit" id="rateU">per kWh</span></div>
+                    <p class="errmsg hidden" id="rateE" role="alert"></p>
                   </div>
                 </div>
               </div>
@@ -882,6 +890,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const num=v=>Math.round(v).toLocaleString("en-PH");
 const P='<span class="peso">₱</span>';          // the peso sign is set in Inter, as in the design
 const peso=v=>P+num(v), pesoT=v=>"₱"+num(v);
+/* What the visitor typed (their bill, their rate): a whole amount shows no decimals, anything else shows two. */
+const dec2=v=>Number.isInteger(v)?num(v):v.toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pesoD=v=>P+dec2(v);
 const r100=v=>Math.round(v/100)*100;
 const mobile=()=>window.matchMedia("(max-width:899px)").matches;
 
@@ -895,22 +906,40 @@ const TERMS_LIST=[12,24,36,48,60], DPS=[0,.1,.2,.3,.4,.5];
 /* ── Question 1: the bill and the rate ────────────────────────────────────── */
 $("chips").innerHTML=BILLS.map(b=>`<button type="button" class="chip" data-b="${b}" aria-pressed="false">${peso(b)}</button>`).join("");
 function setBill(v,typed){
-  st.bill=v>0?Math.round(v):0;
-  if(!typed) $("bill").value=st.bill?num(st.bill):"";
+  st.bill=v>0?Math.round(v*100)/100:0;
+  if(!typed) $("bill").value=st.bill?dec2(st.bill):"";
   document.querySelectorAll("#chips .chip").forEach(c=>{const on=+c.dataset.b===st.bill;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on);});
   fieldErr("bill","");
 }
-$("bill").addEventListener("input",()=>{const d=$("bill").value.replace(/\D/g,"").slice(0,7), v=+d||0; $("bill").value=d?num(v):""; setBill(v,true);});
+/* The bill takes up to 8 whole digits and 2 decimals, and shows thousands separators as it is typed. */
+$("bill").addEventListener("input",()=>{
+  const [a,...rest]=$("bill").value.replace(/[^\d.]/g,"").split("."), whole=a.replace(/^0+(?=\d)/,"").slice(0,8), dot=rest.length>0, dec=rest.join("").slice(0,2);
+  $("bill").value=(whole||dot?num(+whole):"")+(dot?"."+dec:"");
+  setBill(parseFloat((whole||"0")+"."+(dec||"0")),true);
+});
+$("bill").addEventListener("blur",()=>{ if(st.bill)$("bill").value=dec2(st.bill); else if(/\d/.test($("bill").value))checkBill(); });   // tidy what was typed; a bill of 0 is said so on leaving the field
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip"); if(c) setBill(+c.dataset.b);});
-function setRate(v){
-  st.rate=v>=5&&v<=40?v:16; const own=st.rate!==16;
-  $("rateV").textContent=own?st.rate.toFixed(2):"16"; $("rateT").textContent=own?", the rate on your bill.":", a typical rate.";
+/* The rate field always shows the rate in use. ₱16 is the typical rate; a typed rate from 4 to 20 replaces it.
+   Outside that range the field shows an error and the estimate waits until it is fixed. */
+const RATE_STD=16, RATE_MIN=4, RATE_MAX=20;
+let rateBad=false;
+function setRate(raw){ // raw: the text in the field
+  const txt=String(raw).trim(), v=parseFloat(txt), ok=v>=RATE_MIN&&v<=RATE_MAX;
+  st.rate=ok?v:RATE_STD; rateBad=txt!==""&&!ok;
+  const own=st.rate!==RATE_STD;
+  $("rateBox").classList.toggle("own",own);
+  $("rateReset").classList.toggle("hidden",!own&&!rateBad);
+  fieldErr("rate",rateBad?`Enter a number from ${RATE_MIN} to ${RATE_MAX}.`:"");
 }
-function rateOpen(open){$("rateCard").classList.toggle("hidden",!open);$("rateTog").textContent=open?"Hide":"Change";$("rateTog").setAttribute("aria-expanded",open);}
-$("rateTog").onclick=()=>{const open=$("rateCard").classList.contains("hidden");rateOpen(open);if(open)$("rate").focus();};
-$("rate").addEventListener("input",()=>{const raw=$("rate").value.replace(/[^\d.]/g,"").replace(/(\..*)\./g,"$1").slice(0,5); $("rate").value=raw; setRate(parseFloat(raw));});
-$("rateReset").onclick=()=>{$("rate").value="";setRate(0);rateOpen(false);$("rateTog").focus();};
-const rateTxt=()=>st.rate===16?"16":st.rate.toFixed(2);
+function checkRate(){ if(!rateBad)return true; $("rate").focus(); $("rateBox").scrollIntoView({block:"center",behavior:"smooth"}); return false; }
+$("rate").addEventListener("input",()=>{ // up to 2 whole digits and 2 decimals
+  const [a,...rest]=$("rate").value.replace(/[^\d.]/g,"").split("."), raw=a.slice(0,2)+(rest.length?"."+rest.join("").slice(0,2):"");
+  $("rate").value=raw; setRate(raw);});
+$("rate").addEventListener("blur",()=>{ // an empty field goes back to the typical rate; a rate in range is tidied: 13.5 shows as 13.50, 12.00 as 12
+  if(!$("rate").value.trim()){$("rate").value=String(RATE_STD);setRate(RATE_STD);}
+  else if(!rateBad)$("rate").value=dec2(st.rate);});
+$("rateReset").onclick=()=>{$("rate").value=String(RATE_STD);setRate(RATE_STD);$("rate").focus();};
+const rateTxt=()=>dec2(st.rate);
 
 /* ── Question 2: the city ─────────────────────────────────────────────────── */
 const CITIES={"Metro Manila": ["Caloocan", "Las Piñas", "Makati", "Malabon", "Mandaluyong", "Manila", "Marikina", "Muntinlupa", "Navotas", "Parañaque", "Pasay", "Pasig", "Pateros", "Quezon City", "San Juan", "Taguig", "Valenzuela"], "Cavite": ["Alfonso", "Amadeo", "Bacoor", "Carmona", "Cavite City", "Dasmariñas", "General Emilio Aguinaldo", "General Mariano Alvarez", "General Trias", "Imus", "Indang", "Kawit", "Magallanes", "Maragondon", "Mendez", "Naic", "Noveleta", "Rosario", "Silang", "Tagaytay", "Tanza", "Ternate", "Trece Martires"], "Laguna": ["Alaminos", "Bay", "Biñan", "Cabuyao", "Calamba", "Calauan", "Cavinti", "Famy", "Kalayaan", "Liliw", "Los Baños", "Luisiana", "Lumban", "Mabitac", "Magdalena", "Majayjay", "Nagcarlan", "Paete", "Pagsanjan", "Pakil", "Pangil", "Pila", "Rizal", "San Pablo", "San Pedro", "Santa Cruz", "Santa Maria", "Santa Rosa", "Siniloan", "Victoria"], "Batangas": ["Agoncillo", "Alitagtag", "Balayan", "Balete", "Batangas City", "Bauan", "Calaca", "Calatagan", "Cuenca", "Ibaan", "Laurel", "Lemery", "Lian", "Lipa", "Lobo", "Mabini", "Malvar", "Mataasnakahoy", "Nasugbu", "Padre Garcia", "Rosario", "San Jose", "San Juan", "San Luis", "San Nicolas", "San Pascual", "Santa Teresita", "Santo Tomas", "Taal", "Talisay", "Tanauan", "Taysan", "Tingloy", "Tuy"], "Rizal": ["Angono", "Antipolo", "Baras", "Binangonan", "Cainta", "Cardona", "Jalajala", "Morong", "Pililla", "Rodriguez", "San Mateo", "Tanay", "Taytay", "Teresa"], "Quezon": ["Agdangan", "Alabat", "Atimonan", "Buenavista", "Calauag", "Candelaria", "Catanauan", "Dolores", "General Luna", "General Nakar", "Guinayangan", "Gumaca", "Infanta", "Lopez", "Lucban", "Lucena", "Macalelon", "Mauban", "Mulanay", "Padre Burgos", "Pagbilao", "Perez", "Pitogo", "Plaridel", "Quezon", "Real", "Sampaloc", "San Andres", "San Antonio", "San Francisco", "San Narciso", "Sariaya", "Tagkawayan", "Tayabas", "Tiaong", "Unisan"], "Bulacan": ["Angat", "Balagtas", "Baliwag", "Bocaue", "Bulakan", "Bustos", "Calumpit", "Doña Remedios Trinidad", "Guiguinto", "Hagonoy", "Malolos", "Marilao", "Meycauayan", "Norzagaray", "Obando", "Pandi", "Paombong", "Plaridel", "Pulilan", "San Ildefonso", "San Jose del Monte", "San Miguel", "San Rafael", "Santa Maria"], "Pampanga": ["Angeles", "Apalit", "Arayat", "Bacolor", "Candaba", "Floridablanca", "Guagua", "Lubao", "Mabalacat", "Macabebe", "Magalang", "Masantol", "Mexico", "Minalin", "Porac", "San Fernando", "San Luis", "San Simon", "Santa Ana", "Santa Rita", "Santo Tomas", "Sasmuan"]};
@@ -989,7 +1018,7 @@ function cityPick(it){
   else if(it.val.out){$("cityIn").value=it.val.c?`${it.val.c}, ${it.val.p}`:it.val.p;areaV="other";cityV=it.val.c;outProv=it.val.p;elseTxt="";}
   else{$("cityIn").value=`${it.val.c}, ${it.val.p}`;areaV=it.val.p;cityV=it.val.c;outProv="";elseTxt="";}
   cityDone();}
-function cityDone(){$("cityList").classList.add("hidden");$("cityIn").setAttribute("aria-expanded","false");$("cityIn").removeAttribute("aria-activedescendant");cityHi=-1;fieldErr("city","");}
+function cityDone(){$("cityList").classList.add("hidden");$("cityIn").setAttribute("aria-expanded","false");$("cityIn").removeAttribute("aria-activedescendant");cityHi=-1;fieldErr("city","");keep();}
 $("cityIn").addEventListener("focus",()=>{if($("cityIn").value.trim()&&!areaV)cityRender();});
 $("cityIn").addEventListener("input",()=>{fieldErr("city","");areaV="";cityV="";outProv="";elseTxt="";cityHi=0;gQuery();cityRender();});
 $("cityIn").addEventListener("keydown",e=>{const ul=$("cityList"),n=(ul._items||[]).length, shown=!ul.classList.contains("hidden");
@@ -1012,9 +1041,9 @@ function syncOpts(name){document.querySelectorAll(`input[name="${name}"]`).forEa
 const val=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:"";};
 
 /* ── Field messages ───────────────────────────────────────────────────────── */
-const ERR_BOX={bill:"billBox",city:"cityIn",fn:"fn",mb:"mb",em:"em"};
+const ERR_BOX={bill:"billBox",rate:"rateBox",city:"cityIn",fn:"fn",mb:"mb",em:"em"};
 function fieldErr(id,msg){const p=$(id+"E"); if(!p)return; p.textContent=msg||""; p.classList.toggle("hidden",!msg); if(ERR_BOX[id])$(ERR_BOX[id]).classList.toggle("bad",!!msg);}
-function checkBill(){const ok=st.bill>0; fieldErr("bill",ok?"":"Enter your monthly bill, or tap an amount."); return ok;}
+function checkBill(){const ok=st.bill>0, zero=!ok&&/\d/.test($("bill").value); fieldErr("bill",ok?"":zero?"Your bill can’t be 0. Enter your monthly bill, or tap an amount.":"Enter your monthly bill, or tap an amount."); return ok;}
 function checkHome(){
   let first=null;
   if(!areaV){fieldErr("city",$("cityIn").value.trim()?"Choose your city or municipality from the list.":"Enter your city or municipality.");first=first||$("cityIn");}
@@ -1035,6 +1064,7 @@ function show(s,opt={}){
   if(s==="e") renderE();
   if(s==="c") renderSum();
   if(!opt.keep) window.scrollTo(0,0);
+  keep();
 }
 window.addEventListener("popstate",e=>{
   closeAll();
@@ -1044,10 +1074,11 @@ window.addEventListener("popstate",e=>{
   show(s,{push:false,step});
 });
 async function proceed(){ // Next / See my estimate
-  if(mobile()&&qstep===1){ if(!checkBill()){$("bill").focus();return;} show("q",{step:2}); return; }
+  if(mobile()&&qstep===1){ if(!checkBill()){$("bill").focus();return;} if(!checkRate())return; show("q",{step:2}); return; }
   if(cityWait)await cityWait; // a picked place is still being looked up
   const okBill=checkBill(), bad=checkHome();
   if(!okBill){ if(mobile()){show("q",{step:1});} $("bill").focus(); $("billBox").scrollIntoView({block:"center",behavior:"smooth"}); return; }
+  if(rateBad){ if(mobile()){show("q",{step:1});} checkRate(); return; }
   if(bad){ bad.focus({preventScroll:true}); bad.closest(".qcol").scrollIntoView({block:"nearest",behavior:"smooth"}); return; }
   startEstimate(); reveal=true; show("e");
 }
@@ -1194,7 +1225,7 @@ function estState(mode){
 let loadT=0;
 function load(list){
   if(eng.busy)return; clearTimeout(loadT);
-  const go=need=>{eng.busy=true; eng.err=""; engineFetch(need).catch(e=>{eng.err=String((e&&e.message)||e);}).then(()=>{eng.busy=false; if(eng.err)estState("error"); else if(cur==="e")renderE();});};
+  const go=need=>{eng.busy=true; eng.err=""; engineFetch(need).catch(e=>{eng.err=String((e&&e.message)||e);}).then(()=>{eng.busy=false; if(eng.err)estState("error"); else if(cur==="e"||cur==="c")renderE();});};
   if(!eng.shown){go(list);return;}
   loadT=setTimeout(()=>{ if(eng.busy)return; const need=missing(); if(need.length)go(need); else renderE(); },250);   // quick taps in a row become one request
 }
@@ -1203,7 +1234,7 @@ function load(list){
 function renderE(){
   const B=st.bill;
   /* your answers, and the choices: these need nothing from the engine */
-  const ans=`Your answers: <b>${peso(B)}</b> bill at ${P}${rateTxt()} per kWh, <b>${esc(placeTxt())}</b>, <b>${OWN_TXT[st.own]}</b>.`;
+  const ans=`Your answers: <b>${pesoD(B)}</b> bill at ${P}${rateTxt()} per kWh, <b>${esc(placeTxt())}</b>, <b>${OWN_TXT[st.own]}</b>.`;
   $("ansTxt").innerHTML=ans; $("ansTxtM").innerHTML=ans;
   const need=missing();
   renderFT();
@@ -1215,7 +1246,7 @@ function renderE(){
   EST_OUT={pkg:c.k,pe:c.p,kwp:c.kwp,be:c.b,withB,solar:c.e.s,batt:c.e.bt,cov:c.e.tp,save:c.e.sav,rto:c.pr.rto,cash:c.pr.cash,total:c.pr.total,dp:c.pr.dp,after:c.e.after,adjusted:c.adjusted,pk:c.pk,fig:c.fig};
 
   /* savings gauge */
-  $("gBig").innerHTML=peso(c.e.sav); $("gBig").dataset.len=num(c.e.sav).length; /* longer amounts are set smaller so they stay inside the half-disc */ $("gOf").innerHTML=`${c.e.tp}% of your ${peso(B)} bill today`;
+  $("gBig").innerHTML=peso(c.e.sav); $("gBig").dataset.len=num(c.e.sav).length; /* longer amounts are set smaller so they stay inside the half-disc */ $("gOf").innerHTML=`${c.e.tp}% of your ${pesoD(B)} bill today`;
   $("gaugeT").textContent=`You could save about ${pesoT(c.e.sav)} a month, ${c.e.tp}% of your ${pesoT(B)} bill today`;
   $("gSave").innerHTML=peso(c.e.sav); $("gPay").innerHTML=peso(c.e.after); $("mSave").innerHTML=peso(c.e.sav)+"/month";
   drawGauge(c.e.tp);
@@ -1284,13 +1315,14 @@ function renderE(){
   $("incl").innerHTML=inc.map(([a,b])=>`<li><b>${a}</b>${b?`<span>${b}</span>`:""}</li>`).join("");
   const watts=eng.size[50].system.panelWatts, sysTxt=`${c.p} panels of ${watts} W (${c.kwp.toFixed(2)} kWp) ${c.b?`with a ${c.b} kWh battery`:"without a battery"}`, onSlider=same(c,sized(st.tgt));
   $("baseList").innerHTML=[
-    `We estimated your use from your ${peso(B)} bill at ${P}${rateTxt()} per kWh, ${st.rate===16?"a typical rate":"the rate on your bill"}, which is about ${num(Math.round(eng.size[50].consumption.estMonthlyKwh/10)*10)} kWh a month.`,
+    `We estimated your use from your ${pesoD(B)} bill at ${P}${rateTxt()} per kWh, ${st.rate===16?"a typical rate":"the rate on your bill"}, which is about ${num(Math.round(eng.size[50].consumption.estMonthlyKwh/10)*10)} kWh a month.`,
     onSlider?`The system is sized for the coverage you chose (${st.tgt}% of your bill): ${sysTxt}.`:`These numbers are for the ${PKG[c.k]} package${c.adjusted?", as you adjusted it":""}: ${sysTxt}.`,
     `Savings are your bill today minus what you’d still pay the grid with solar: about ${peso(c.e.sav)} a month.`,
     `Pay in full is for cash, check or bank deposit; rent-to-own uses the down payment (${st.dp?Math.round(st.dp*100)+"%":"none"}) and term (${st.term} months) you chose.`,
     `We assume a single-phase electricity supply, a metal roof and no net metering, so unused solar isn’t sold back to the grid.`,
     `Your final system and price are confirmed at the site assessment, before you pay anything.`].map(t=>`<li>${t}</li>`).join("");
   if(!$("popOvl").classList.contains("hidden")) drawPop();
+  if(cur==="c") renderSum();   // the contact page was reopened by a refresh: its summary waits for these numbers
 }
 
 /* package table and cards */
@@ -1437,7 +1469,7 @@ function openEdit(){
 function closeEdit(apply){
   if($("editOvl").classList.contains("hidden"))return;
   if(!apply&&snap){ // × or outside: back to the answers as they were
-    setBill(snap.bill); $("rate").value=snap.rateIn; setRate(snap.rate); rateOpen(false);
+    setBill(snap.bill); $("rate").value=snap.rateIn; setRate(snap.rateIn);
     ({areaV,cityV,outProv,elseTxt}=snap); $("cityIn").value=snap.cityIn; st.own=snap.own;
     document.querySelectorAll('input[name="own"]').forEach(r=>{r.checked=r.value===st.own;}); syncOpts("own");
     ["bill","city","own"].forEach(id=>fieldErr(id,""));
@@ -1450,7 +1482,7 @@ $("editOvl").addEventListener("click",e=>{if(e.target.closest("[data-close]"))cl
 $("editApply").onclick=async()=>{
   if(cityWait)await cityWait;
   const okBill=checkBill(), bad=checkHome();
-  if(!okBill){$("bill").focus();return;} if(bad){bad.focus();return;}
+  if(!okBill){$("bill").focus();return;} if(!checkRate())return; if(bad){bad.focus();return;}
   const changed=snap&&(snap.bill!==st.bill||snap.rate!==st.rate); closeEdit(true);
   if(changed)startEstimate();   // a new bill or rate starts again from the recommendation for it
   reveal=!!changed; renderE(); window.scrollTo(0,0);
@@ -1484,7 +1516,7 @@ function renderSum(){
     +row("Estimated savings",`${peso(E.save)} a month`)
     +row("Rent-to-own",`${peso(E.rto)} a month`,`${st.term} months, ${st.dp?peso(E.dp)+" down payment":"no down payment"}`)
     +row("Pay in full",peso(E.cash))
-    +row("Home",esc(placeTxt()),`${peso(st.bill)} monthly bill`)+`</dl>`;
+    +row("Home",esc(placeTxt()),`${pesoD(st.bill)} monthly bill`)+`</dl>`;
   (mobile()?$("sumSlotM"):$("sumSlotD")).appendChild($("sum"));
 }
 window.addEventListener("resize",()=>{if(cur==="c")(mobile()?$("sumSlotM"):$("sumSlotD")).appendChild($("sum"));});
@@ -1550,14 +1582,57 @@ $("cform").addEventListener("submit",async e=>{
   let first=null;
   Object.keys(CHECKS).forEach(id=>{const m=CHECKS[id](); fieldErr(id,m); if(m&&!first)first=id==="when"?document.querySelector('input[name="when"]'):$(id);});
   if(first){first.focus({preventScroll:true});first.closest("fieldset,.f,.consent").scrollIntoView({block:"center",behavior:"smooth"});return;}
+  if(!EST_OUT){fieldErr("send","We’re still working out your estimate. Please try again in a moment.");return;}   // just after a refresh
   const sent=await sendLead(leadPayload()); if(!sent)return;
   $("doneH").textContent=`Thanks, ${$("fn").value.trim().split(/\s+/)[0]}. Your estimate is on its way.`;
   $("doneMsg").textContent=`We’ve emailed it to ${$("em").value.trim()}. A Solviva Expert may also reach out to walk you through it.`;
   sentOnce=true; show("s"); $("doneH").focus({preventScroll:true});
 });
 
-history.replaceState({s:"q",step:1},"");
-show("q",{push:false});
+/* ── Keeping the answers through a refresh ────────────────────────────────────
+   What the visitor entered, and the screen they were on, is kept in sessionStorage: it survives a reload of
+   this tab and is gone when the tab closes. It never leaves the browser. The consent box is not kept, so
+   consent is always given afresh. */
+const KEEP="solviva-calc-1";
+function keep(){
+  try{ sessionStorage.setItem(KEEP,JSON.stringify({st,rateIn:$("rate").value,areaV,cityV,outProv,elseTxt,cityIn:$("cityIn").value,picked,appsOpen,
+    ftOpen:$("ft").classList.contains("open"),cur,qstep,when:val("when"),fn:$("fn").value,mb:$("mb").value,em:$("em").value,
+    sent:sentOnce?{h:$("doneH").textContent,m:$("doneMsg").textContent}:null})); }catch(e){}   // storage can be off (private mode): the page works without it
+}
+let keepT=0;
+["input","change","click"].forEach(t=>document.addEventListener(t,()=>{clearTimeout(keepT);keepT=setTimeout(keep,300);}));
+window.addEventListener("pagehide",keep);
+function restore(){ // puts the kept answers back; returns the screen to open, or null when there is nothing kept
+  let k=null; try{k=JSON.parse(sessionStorage.getItem(KEEP)||"null");}catch(e){}
+  if(!k||typeof k.st!=="object"||!k.st) return null;
+  const str=(v,n=120)=>typeof v==="string"?v.slice(0,n):"", o=k.st, radio=(name,v)=>{const r=[...document.querySelectorAll(`input[name="${name}"]`)].find(x=>x.value===v); if(r)r.checked=true; syncOpts(name); return !!r;};
+  setBill(Math.min(+o.bill||0,99999999.99));
+  $("rate").value=str(k.rateIn,5)||String(RATE_STD); setRate($("rate").value);
+  st.own=radio("own",str(o.own))?o.own:"";
+  areaV=str(k.areaV); cityV=str(k.cityV); outProv=str(k.outProv); elseTxt=str(k.elseTxt); $("cityIn").value=str(k.cityIn);
+  if(byK(GOALS,o.goal))st.goal=o.goal;
+  if(byK(USAGES,o.usage))st.usage=o.usage;
+  if(["","apps","user"].includes(o.usageBy))st.usageBy=o.usageBy;
+  if(TARGETS.includes(o.tgt))st.tgt=o.tgt;
+  if(["n","b","x"].includes(o.pkg))st.pkg=o.pkg;
+  if(DPS.includes(o.dp))st.dp=o.dp;
+  if(TERMS_LIST.includes(o.term))st.term=o.term;
+  st.auto=str(o.auto,10);
+  const a=o.adj; st.adj=a&&Number.isInteger(a.p)&&a.p>0&&a.b>=0&&typeof a.pk==="string"?{p:a.p,b:+a.b,pk:a.pk.slice(0,60)}:null;
+  picked=(Array.isArray(k.picked)?k.picked:[]).filter(p=>p&&APPS[p.i]&&APPS[p.i].dev[p.v]!==undefined&&p.n>=1&&p.n<=10&&["day","evening","even"].includes(p.w)).slice(0,MAX_APPS).map(p=>({i:p.i,v:p.v,n:Math.round(p.n),w:p.w}));
+  appsOpen=!!k.appsOpen; if(k.ftOpen)toggle($("ft"),$("ftHead"),true);
+  radio("when",str(k.when)); $("fn").value=str(k.fn); $("em").value=str(k.em);
+  const d=phoneDigits(str(k.mb,30)); $("mb").value=PHONE_RE.test(d)?phoneShow(d):d;
+  let s=["q","e","c","s"].includes(k.cur)?k.cur:"q";
+  if(s!=="q"&&(!(st.bill&&areaV&&st.own)||rateBad)) s="q";   // an answer is missing or wrong: back to the questions
+  if(s==="s"){ if(k.sent&&str(k.sent.h)){$("doneH").textContent=str(k.sent.h,200);$("doneMsg").textContent=str(k.sent.m,300);sentOnce=true;} else s="e"; }
+  if(s!=="q"&&picked.length) eng.after=usageFromEngine;   // the appliances' day and evening split, once the sizing is back
+  return {s,step:k.qstep===2&&mobile()&&st.bill?2:1};   // on a phone the questions are two steps
+}
+const kept=restore()||{s:"q",step:1};
+history.replaceState(kept,"");
+show(kept.s,{push:false,step:kept.step});
+if(kept.s==="c") renderE();   // the contact page's summary and the lead need the estimate's numbers
 </script>
 </body>
 </html>
