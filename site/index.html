@@ -223,10 +223,10 @@ footer .links{display:flex;gap:35px}
 .sel{position:relative}
 .sel select{-webkit-appearance:none;appearance:none;height:44px;padding:0 34px 0 12px;background:var(--white);border:1px solid var(--n300);border-radius:10px;font-weight:500;font-size:15px;line-height:20px;color:var(--n900);cursor:pointer;--opsz:14}
 .sel svg{position:absolute;right:12px;top:50%;width:10px;height:6px;margin-top:-3px;pointer-events:none}
-.units{display:flex;align-items:center;width:127px;height:44px;background:var(--white);border:1px solid var(--n300);border-radius:10px}
+.units{display:flex;align-items:center;width:156px;height:44px;background:var(--white);border:1px solid var(--n300);border-radius:10px}
 .units button{width:44px;height:40px;font-weight:500;font-size:22px;line-height:1;color:var(--green);text-align:center}
 .units button[disabled]{color:var(--line-strong);cursor:default}
-.units span{flex:1;font-weight:500;font-size:15px;color:var(--n900);text-align:center;--opsz:14}
+.units span{flex:1;font-weight:500;font-size:15px;color:var(--n900);text-align:center;white-space:nowrap;--opsz:14}
 .seg{display:inline-flex;gap:2px;height:44px;padding:2px;background:var(--white);border:1px solid var(--n300);border-radius:10px}
 .seg button{text-align:center;padding:0 12px;border-radius:7px;font-weight:500;font-size:15px;line-height:23.25px;color:var(--n900)}
 .seg button.on{background:var(--green);color:var(--white)}
@@ -435,6 +435,13 @@ body.noscroll{overflow:hidden}
 .pop .link{display:flex;margin-top:6px}
 
 /* ── mobile and narrow screens (the mock is 390 wide) ── */
+/* Desktop: the small panel sits in the page beside its link, so it scrolls with its row and passes under the sticky
+   answers bar. Only its click-away layer stays on the window. (Phones keep the bottom sheet.) */
+@media (min-width:900px){
+  #popOvl{position:absolute;inset:0 auto auto 0;width:100%;height:0;z-index:25}
+  #popOvl .scrim{position:fixed}
+  .pop{position:absolute}
+}
 @media (max-width:1100px){
   .intro .photo{width:44%;height:auto;aspect-ratio:535/210}
   .intro h1{font-size:40px;line-height:50px}
@@ -1417,9 +1424,12 @@ let popKind="", popFrom=null;
 function openPop(kind,from){ popKind=kind; popFrom=from; popAgain=""; $("popOvl").classList.remove("hidden"); drawPop(); placePop(); $("pop").querySelector(".x").focus({preventScroll:true}); }
 function placePop(){ const p=$("pop"); p.style.left=p.style.top="";
   if(mobile()||!popFrom)return;
-  const r=popFrom.getBoundingClientRect(), w=p.offsetWidth, hgt=p.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight;
-  p.style.left=Math.max(16,Math.min(r.left,vw-w-16))+"px";
-  p.style.top=Math.max(16,(r.bottom+8+hgt<=vh-16)?r.bottom+8:Math.min(vh-hgt-16,r.top-hgt-8>=16?r.top-hgt-8:vh-hgt-16))+"px"; }
+  const r=popFrom.getBoundingClientRect(), w=p.offsetWidth, hgt=p.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight,
+    min=Math.max(16,document.querySelector(".topbar").getBoundingClientRect().bottom+8),   // clear of the sticky answers bar
+    top=Math.max(min,(r.bottom+8+hgt<=vh-16)?r.bottom+8:Math.min(vh-hgt-16,r.top-hgt-8>=min?r.top-hgt-8:vh-hgt-16));
+  /* in page coordinates: the panel stays with its row when the page scrolls */
+  p.style.left=Math.max(16,Math.min(r.left,vw-w-16))+window.scrollX+"px";
+  p.style.top=top+window.scrollY+"px"; }
 function drawPop(){
   const b=$("popBody");
   if(popKind==="pay"){ $("pop").className="pop pay";
@@ -1462,6 +1472,7 @@ window.addEventListener("resize",()=>{if(!$("popOvl").classList.contains("hidden
 /* ── Edit answers: the questions form moves into the panel while it is open ── */
 let snap=null;
 function openEdit(){
+  closePop();   // on desktop the answers bar stays clickable while a small panel is open
   snap={bill:st.bill,rate:st.rate,rateIn:$("rate").value,own:st.own,areaV,cityV,outProv,elseTxt,cityIn:$("cityIn").value};
   $("editSlot").appendChild($("qform")); $("editOvl").classList.remove("hidden"); document.body.classList.add("noscroll");
   $("editOvl").querySelector(".x").focus({preventScroll:true});
